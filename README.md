@@ -1,10 +1,10 @@
-# RosaBio Website
+# Panvide Website
 
 Dark theme with particle effects background.
 
 ## Getting Started
 
-Open [https://www.rosabio.com/](https://www.rosabio.com/)
+Open [https://www.panvide.com/](https://www.panvide.com/)
 
 ## Editing Site Content
 
@@ -184,7 +184,7 @@ Two things can change, and each has its own path:
 ## Deployment
 
 Deployed on [Vercel](https://vercel.com). The Vercel project is connected to this repository:
-every commit on `main` is built and deployed to www.rosabio.com, and every pull request gets a
+every commit on `main` is built and deployed to www.panvide.com, and every pull request gets a
 preview. If a build fails, the previous deployment stays live.
 
 Run the full build before merging a change (`npm run build`), not only the linter: the build

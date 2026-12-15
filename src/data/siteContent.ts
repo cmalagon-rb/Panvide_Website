@@ -32,11 +32,11 @@ export const siteContent = {
       "No reference genome required.",
       "Unbiased discovery.",
     ],
-    primaryButton: "Benefits of Rosa Bio Technology",
+    primaryButton: "Benefits of Panvide Technology",
     updateNotice: {
       text: "The website is being updated with additional content.",
       contactPrefix: "Please contact:",
-      email: "BD@rosabio.com",
+      email: "BD@panvide.com",
       contactSuffix: "for more information.",
     },
   },
@@ -45,9 +45,9 @@ export const siteContent = {
   // BENEFITS SECTION
   // ===========================================================================
   benefits: {
-    title: "Benefits of Rosa Bio Technology",
+    title: "Benefits of Panvide Technology",
     items: [
-      "ROSA's \"statistics first\" Semore platform allows detection of genomic complexity missed by other methods",
+      "Panvide's \"statistics first\" Semore platform allows detection of genomic complexity missed by other methods",
       "Allows faster, cheaper, smarter genomics analysis",
       "Readily scalable",
       "Agnostic to nucleic acid type: DNA (WGS and targeted), RNA, short and long read, exome, non-coding regions, ctDNA, bisulfite, etc.",
@@ -138,12 +138,12 @@ export const siteContent = {
         { title: "Old Paradigm, New Reality", subtitle: "NGS technologies generating massive amounts of genomic data" },
         { title: "Reference Genomes Poorly Represent Biology", subtitle: "Current methods are dependent on comparisons to reference genomes" },
         { title: "Legacy Genomics Workflows", subtitle: "Complex, time and resource intensive, with unavoidable data loss" },
-        { title: "ROSA Changes the Paradigm", subtitle: "A statistics-first approach" },
-        { title: "ROSA's Semore Platform", subtitle: "Smarter, faster, cheaper genomic analysis" },
+        { title: "Panvide Changes the Paradigm", subtitle: "A statistics-first approach" },
+        { title: "Panvide's Semore Platform", subtitle: "Smarter, faster, cheaper genomic analysis" },
         { title: "Comparison of Approaches", subtitle: "Traditional Alignment vs Statistics-First" },
-        { title: "ROSA Semore Software Accuracy", subtitle: "Ability to detect all genetic features" },
-        { title: "ROSA Semore Software Overview", subtitle: "Statistics-first detection of genomic complexity" },
-        { title: "ROSA BIO Intellectual Property", subtitle: "Differentiated and protectable approach" },
+        { title: "Panvide Semore Software Accuracy", subtitle: "Ability to detect all genetic features" },
+        { title: "Panvide Semore Software Overview", subtitle: "Statistics-first detection of genomic complexity" },
+        { title: "Panvide Intellectual Property", subtitle: "Differentiated and protectable approach" },
       ],
     },
   },
@@ -256,8 +256,8 @@ export const siteContent = {
   // ===========================================================================
   navbar: {
     logo: {
-      part1: "Rosa",
-      part2: "Bio",
+      part1: "Pan",
+      part2: "vide",
     },
     links: [
       { href: "#home", label: "Home" },
@@ -274,11 +274,11 @@ export const siteContent = {
   // ===========================================================================
   footer: {
     logo: {
-      part1: "Rosa",
-      part2: "Bio",
+      part1: "Pan",
+      part2: "vide",
     },
     contactText: "For corporate partnerships and business development:",
-    email: "BD@rosabio.com",
-    copyright: "RosaBio. All rights reserved.",
+    email: "BD@panvide.com",
+    copyright: "Panvide. All rights reserved.",
   },
 };
