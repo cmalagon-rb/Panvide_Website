@@ -1,0 +1,70 @@
+/* Scoped because demo exports ship their own global typography and button rules. */
+#pv-preferences, #pv-demo-footer { font: 400 15px/1.55 var(--font-inter, system-ui), sans-serif; text-align: left; color: #e6effe; letter-spacing: normal; }
+#pv-preferences *, #pv-demo-footer * { box-sizing: border-box; }
+#pv-preferences :is(button,input), #pv-demo-footer button { cursor: pointer; font: inherit; text-transform: none; letter-spacing: normal; box-shadow: none; margin: 0; }
+#pv-preferences a, #pv-demo-footer a, #pv-demo-footer button { color: #a8ceff; font: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; }
+#pv-preferences :is(button, a, input):focus-visible, #pv-demo-footer :is(button, a):focus-visible { outline: 3px solid #9adaff; outline-offset: 3px; }
+#pv-preferences p, #pv-demo-footer p { margin: 0; font: inherit; line-height: 1.55; color: #c6d5e9; max-width: none; }
+#pv-preferences h2 { margin: 0; font: 650 1.15rem/1.3 var(--font-inter, system-ui), sans-serif; color: #f8fbff; letter-spacing: -.02em; text-transform: none; padding: 0; border: 0; }
+#pv-preferences #pv-alert, #pv-preferences dialog, #pv-preferences .pv-status:not(:empty) { position: fixed; z-index: 2147483600; background: #112440; color: #f8fafc; border: 1px solid #395579; border-radius: 15px; box-shadow: 0 15px 48px #02081773; }
+#pv-alert[hidden], #pv-preferences dialog:not([open]), #pv-preferences .pv-status:empty { display: none !important; }
+#pv-preferences #pv-alert { display: flex; align-items: center; gap: 1.5rem; left: 50%; bottom: max(1rem,env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(72rem,100% - 2rem); max-height: 55dvh; overflow: auto; padding: 1.15rem 1.45rem; text-align: left; }
+#pv-preferences .pv-message { flex: 1; min-width: 0; font-size: .91rem; }
+#pv-preferences .pv-message p { margin-top: .35rem; }
+#pv-preferences .pv-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+#pv-preferences .pv-actions button { background: #1c3d69; color: white; border: 1px solid #688ab5; padding: .65rem .9rem; min-height: 44px; border-radius: 8px; font-size: .89rem; font-weight: 600; line-height: 1.3; }
+#pv-preferences .pv-actions button.pv-customize { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .25em; }
+#pv-preferences .pv-actions button:hover { background: #2a5082; }
+#pv-preferences dialog { inset: 0; margin: auto; width: min(34rem,100% - 2rem); padding: 1.65rem; max-height: 90dvh; overflow: auto; font: inherit; }
+#pv-preferences dialog::backdrop { background: #020b1dcc; backdrop-filter: blur(4px); }
+#pv-preferences .pv-dialog-title { display: flex; align-items: center; justify-content: space-between; column-gap: .5rem; margin-bottom: .35rem; }
+#pv-preferences .pv-dialog-title h2 { font-size: 1.46rem; }
+#pv-preferences [data-close] { color: #deebff; font-size: 1.85rem; width: 40px; height: 40px; flex: none; border: 0; background: transparent; line-height: 1; padding: 0; text-align: center; }
+#pv-preferences .pv-option { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem 1rem; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid #37516f; }
+#pv-preferences .pv-option p, #pv-preferences .pv-note { grid-column: 1 / -1; font-size: .9rem; }
+#pv-preferences .pv-option :is(label,strong) { font: inherit; font-weight: 650; color: #f8fbff; }
+#pv-preferences .pv-option span { color: #a8ceff; font-size: .82rem; }
+#pv-preferences .pv-option input { appearance: auto; display: block; height: 22px; width: 22px; accent-color: #3b82f6; }
+#pv-preferences .pv-note { margin-top: 1rem; }
+#pv-preferences dialog .pv-actions { margin-top: 1.45rem; display: grid; grid-template-columns: 1fr 1fr; }
+#pv-preferences dialog [data-choice=save] { grid-column: 1 / -1; background: #bad9ff; border-color: #bad9ff; color: #102442; }
+#pv-preferences .pv-status { bottom: 1.25rem; right: 1.25rem; max-width: min(27rem,100% - 2.5rem); padding: .9rem 1.25rem; }
+#pv-demo-footer { padding: 2rem clamp(1.25rem,4vw,4rem); margin: 2.5rem auto 0; background: #0f1c31; clear: both; }
+#pv-demo-footer .pv-demo-links { display: flex; gap: .6rem 1.4rem; flex-wrap: wrap; align-items: center; }
+#pv-demo-footer .pv-demo-links > * { padding-block: .5rem; }
+#pv-demo-footer p { margin-top: .85rem; font-size: .88rem; }
+html[data-pv-embedded] #pv-demo-footer { display: none !important; }
+#pv-preferences:has(#pv-alert:not([hidden]))::after { content: ""; display: block; height: min(12rem,55dvh); }
+@media (max-width: 1024px) {
+  #pv-preferences #pv-alert { display: grid; gap: .9rem; }
+  #pv-preferences:has(#pv-alert:not([hidden]))::after { height: min(18rem,55dvh); }
+}
+@media (max-width: 640px) {
+  #pv-preferences #pv-alert { padding: 1rem; bottom: max(.6rem,env(safe-area-inset-bottom)); width: calc(100% - 1.2rem); gap: .75rem; }
+  #pv-preferences #pv-alert .pv-actions { display: grid; grid-template-columns: 1fr 1.32fr; gap: .45rem; }
+  #pv-preferences .pv-actions button { padding: .5rem; font-size: .84rem; }
+  #pv-preferences .pv-customize { grid-column: 1/-1; }
+  #pv-preferences dialog { padding: 1.1rem; }
+  #pv-preferences .pv-dialog-title h2 { font-size: 1.25rem; }
+  #pv-preferences:has(#pv-alert:not([hidden]))::after { height: min(23rem,55dvh); }
+}
+@media print { #pv-preferences { display: none !important; } }
+#pv-demo-footer .pv-demo-brand { font-size: 1.4rem; font-weight: 700; color: white; text-decoration: none; letter-spacing: -.04em; }
+#pv-demo-footer .pv-demo-brand span { color: #60a5fa; }
+#pv-preferences .pv-status { pointer-events: none; }
+#pv-preferences #pv-alert, #pv-preferences dialog { box-sizing: border-box; overscroll-behavior: contain; }
+#pv-preferences .pv-actions button { overflow-wrap: anywhere; }
+html:has(#pv-alert:not([hidden])) { scroll-padding-bottom: min(14rem, 60dvh); }
+@media (max-width: 1024px) {
+  html:has(#pv-alert:not([hidden])) { scroll-padding-bottom: min(24rem, 60dvh); }
+}
+@media (max-width: 640px) {
+  #pv-preferences #pv-alert { gap: .45rem; padding: .8rem; }
+  #pv-preferences .pv-message { font-size: .84rem; line-height: 1.4; }
+  #pv-preferences .pv-dialog-title h2 { overflow-wrap: anywhere; }
+  #pv-preferences dialog .pv-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+@media (max-width: 640px) {
+  html:has(#pv-alert:not([hidden])) { scroll-padding-bottom: var(--pv-alert-space, 55dvh); }
+  #pv-preferences #pv-alert { overscroll-behavior-y: auto; }
+}

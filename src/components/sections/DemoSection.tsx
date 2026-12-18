@@ -153,7 +153,7 @@ function ArrowButton({ onClick, disabled, label, children }: { onClick: () => vo
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "flex h-11 w-11 items-center justify-center rounded-full border border-slate-medium text-slate-300 transition-colors duration-200",
+        "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-medium text-slate-300 transition-colors duration-200",
         "hover:border-electric-blue hover:bg-electric-blue hover:text-white",
         "disabled:cursor-default disabled:opacity-35 disabled:hover:border-slate-medium disabled:hover:bg-transparent disabled:hover:text-slate-300"
       )}
@@ -205,12 +205,12 @@ function StudyStrip({ panels, heading }: { panels: PanelView[]; heading: string 
             <span className="sm:hidden">swipe</span>
           </span>
         </div>
-        <div className="flex items-center gap-4">
-          <span className="flex gap-1.5" aria-hidden="true">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="flex min-w-0 flex-wrap gap-1.5" aria-hidden="true">
             {Array.from({ length: pos.pages }, (_, i) => (
               <span
                 key={i}
-                className={cn("block h-1.5 rounded-full transition-all duration-300", i === pos.page ? "w-7 bg-electric-blue" : "w-2 bg-slate-dark")}
+                className={cn("block h-1.5 shrink-0 rounded-full transition-all duration-300", i === pos.page ? "w-7 bg-electric-blue" : "w-2 bg-slate-dark")}
               />
             ))}
           </span>
@@ -233,7 +233,7 @@ function StudyStrip({ panels, heading }: { panels: PanelView[]; heading: string 
         )}
       >
         {panels.map((panel) => (
-          <DemoCard key={panel.id} panel={panel} className="w-[300px] shrink-0 snap-start sm:w-[340px]" />
+          <DemoCard key={panel.id} panel={panel} className="w-[300px] max-w-full shrink-0 snap-start sm:w-[340px]" />
         ))}
       </div>
     </div>

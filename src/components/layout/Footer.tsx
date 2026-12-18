@@ -1,36 +1,32 @@
+import Link from "next/link";
 import { Mail } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
+import labels from "@/data/disclosures.json";
 
 export function Footer() {
+  const { logo, contactText, email, copyright } = siteContent.footer;
   return (
-    <footer id="contact" className="border-t border-navy-medium bg-navy-dark">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-20 lg:px-12">
-        <div className="text-center">
-          {/* Logo */}
-          <div className="mb-8 text-2xl font-bold tracking-tight">
-            {siteContent.footer.logo.part1}
-            <span className="text-electric-blue">{siteContent.footer.logo.part2}</span>
-          </div>
-
-          {/* Contact Header */}
-          <p className="mb-6 text-lg text-slate-lighter">
-            {siteContent.footer.contactText}
-          </p>
-
-          {/* Email */}
-          <a
-            href={`mailto:${siteContent.footer.email}`}
-            className="inline-flex items-center gap-3 text-2xl font-semibold text-electric-blue transition-colors hover:text-electric-blue-light md:text-3xl"
-          >
-            <Mail className="h-6 w-6 md:h-8 md:w-8" />
-            {siteContent.footer.email}
-          </a>
-
-          {/* Copyright */}
-          <div className="mt-12 border-t border-navy-medium pt-8 text-sm text-slate-light">
-            &copy; {new Date().getFullYear()} {siteContent.footer.copyright}
-          </div>
+    <footer id="contact" className="pv-footer">
+      <div className="pv-footer-row">
+        <div>
+          <Link href="/#home" className="pv-logo">{logo.part1}<span>{logo.part2}</span></Link>
+          <p>{contactText}</p>
+          <a href={"mailto:" + email} className="pv-email"><Mail size={21} />{email}</a>
         </div>
+        <nav aria-label="Page links">
+          {siteContent.navbar.links.map(({href, label}) =>
+            <Link key={href} href={"/" + href}>{label}</Link>
+          )}
+        </nav>
+        <nav aria-label="Disclosures">
+          <Link href="/terms-of-use">{labels.terms}</Link>
+          <Link href="/privacy-policy">{labels.privacy}</Link>
+          <button type="button" data-pv-settings="" aria-haspopup="dialog">{labels.settings}</button>
+        </nav>
+      </div>
+      <div className="pv-fine">
+        <p>{labels.research}</p>
+        <p>© {new Date().getFullYear()} {copyright}</p>
       </div>
     </footer>
   );

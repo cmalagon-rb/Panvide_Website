@@ -137,6 +137,33 @@ if (!existsSync(join(root, "index.html"))) {
 }
 
 // Main demo page
+// Give the wide gene tables their own scrolling and pointer surface above the
+// card's full-area button. Leave every table and its scientific text intact.
+function prepareResultTables(html) {
+  const css = `<style id="pv-result-tables">
+.sc .pv-results { position:relative; z-index:2; min-width:0; max-width:100%; cursor:auto; container-type:inline-size; }
+.sc .pv-results-scroll { overflow-x:auto; overscroll-behavior-x:contain; }
+.sc .pv-results-scroll:focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px; }
+.sc .pv-results table.gt { min-width:40rem; }
+.sc .pv-results table.gt :is(td,th) { white-space:normal; overflow-wrap:anywhere; }
+.sc .pv-results table.gt :is(th, td):nth-child(3) { min-width: 6.25rem; overflow-wrap: normal; }
+.sc .pv-results table.gt .litb { white-space: nowrap; min-height: 2rem; }
+.sc .pv-results table.gt :is(td:nth-child(2), td.vc) { min-width: 9rem; }
+.sc .pv-results-hint { display:none; }
+@container (width < 40rem) {
+  .sc .pv-results-hint { display:block; font-size:13px; color:var(--accent-ink); padding:4px 0; }
+  .sc .pv-results table.gt { font-size:13px; }
+  .sc .pv-results table.gt th { font-size:11px; }
+}
+</style>`;
+  const clean = html.replace(/<style id="pv-result-tables">[\s\S]*?<\/style>/g, "")
+    .replace(/<!-- pv-results -->[\s\S]*?(<table class="gt">[\s\S]*?<\/table>)[\s\S]*?<!-- \/pv-results -->/g, "$1");
+  if (!clean.includes('<table class="gt">')) return clean;
+  let index = 0;
+  return clean.replace("</head>", css + "</head>").replace(/<table class="gt">[\s\S]*?<\/table>/g, table =>
+    `<!-- pv-results --><div class="pv-results"><span class="pv-results-hint">Swipe or use arrow keys to see all columns ↔</span><div class="pv-results-scroll" role="region" aria-label="Gene results table ${++index}" tabindex="0">${table}</div></div><!-- /pv-results -->`);
+}
+
 update("index.html", (s) => {
   // "full results" links: local study page if we have one (table, then title-token fallback
   // within the card's own text), else remove the link. Each page is used by one card only.
@@ -181,6 +208,7 @@ update("index.html", (s) => {
   s = s.replace("<title>p2single Highlights</title>", "<title>Single Cell Demo</title>");
   s = s.replace("<h1>p2single Highlights</h1>", "<h1>Single Cell Demo</h1>");
   s = perfectScoreIntervals(s);
+  s = prepareResultTables(s);
   s = addTopFix(s);
   if (!s.includes('id="card-deep-link"')) {
     const i = s.lastIndexOf("</body>");

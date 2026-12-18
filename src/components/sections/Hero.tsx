@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/Button";
 import { ParticlesBackground } from "@/components/particles/ParticlesBackground";
 import { motion } from "framer-motion";
-import { ArrowDown, Info } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 
 const containerVariants = {
@@ -54,6 +54,10 @@ export function Hero() {
         animate="visible"
         className="relative z-10 mx-auto max-w-5xl px-6 text-center md:px-8"
       >
+        <motion.p variants={itemVariants} className="pv-name-change">
+          {siteContent.hero.nameChange}
+        </motion.p>
+
         {/* Fluid type: grows with width but is capped by viewport height, so the whole hero
             (headline, subtitle, button, notice) fits above the fold on 1280x720 / 1366x768 laptops */}
         <motion.h1
@@ -81,25 +85,6 @@ export function Hero() {
             {siteContent.hero.primaryButton}
             <ArrowDown className="h-5 w-5" />
           </Button>
-        </motion.div>
-
-        {/* Site update notice */}
-        <motion.div
-          variants={itemVariants}
-          className="mx-auto mt-[clamp(1.5rem,4vh,2.5rem)] flex max-w-xl items-start gap-3 rounded-xl border border-electric-blue/30 bg-navy-dark/70 px-5 py-4 text-left text-sm text-slate-lighter backdrop-blur-sm md:text-base"
-        >
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-electric-blue" />
-          <p>
-            {siteContent.hero.updateNotice.text}{" "}
-            {siteContent.hero.updateNotice.contactPrefix}{" "}
-            <a
-              href={`mailto:${siteContent.hero.updateNotice.email}`}
-              className="font-semibold text-electric-blue transition-colors hover:text-electric-blue-light"
-            >
-              {siteContent.hero.updateNotice.email}
-            </a>{" "}
-            {siteContent.hero.updateNotice.contactSuffix}
-          </p>
         </motion.div>
       </motion.div>
 

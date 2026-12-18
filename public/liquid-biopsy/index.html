@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="card-target">article.card:target{outline:2px solid var(--accent);outline-offset:4px}</style>
+<!doctype html><html><head><!-- pv:head --><link rel="stylesheet" href="/panvide/privacy.css"><script src="/panvide/privacy.js"></script><!-- /pv:head --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="card-target">article.card:target{outline:2px solid var(--accent);outline-offset:4px}</style>
 </head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .mini{display:block;max-width:100%}.mini text{fill:var(--ink-soft);font-size:10.5px;font-family:var(--body)}.mini .gl0{stroke:var(--line);stroke-width:1}
@@ -690,7 +690,7 @@ function drawNT(){const NT=D.NT.filter(d=>d.y>=0.8);const nar=document.getElemen
   el('line',{x1:X(0.75),x2:X(d.y),y1:y+6,y2:y+6,stroke:'var(--line)','stroke-width':2},s);
   dot(s,X(d.y),y+6,5.5,'c3',d.small,d.tip);const cm=d.tip.match(/95% CI ([0-9.]+) to ([0-9.]+)/);tx(s,X(d.y)+9,y+10,(d.y>=0.9995?'1.000':d.y.toFixed(3))+(d.y>=0.9995&&cm?' (95% CI '+cm[1]+' to '+cm[2]+')':''),'val','start')});fitLbl('ch-nt')}
 
-function drawAll(){[drawS1B,drawFus,drawF1,drawF2,drawSens,drawPick,drawCards,drawGlob,drawXP,drawNT].forEach(f=>{try{f()}catch(err){console.error(f.name,err)}})}
+function drawAll(){[drawS1B,drawFus,drawF1,drawF2,drawSens,drawPick,drawCards,drawGlob,drawXP,drawNT].forEach(f=>{if(f===drawXP&&!document.getElementById('ch-xp'))return;try{f()}catch(err){console.error(f.name,err)}})}
 drawAll();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,150)});
 
 // ---------- tooltips (hover and tap) ----------
@@ -714,11 +714,11 @@ drawAll();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTi
 /* light / dark switch: sets data-theme on <html>; remembered in this browser only; the watermark redraws itself */
 (function(){
   var KEY='rosa-theme', root=document.documentElement;
-  try{var v=localStorage.getItem(KEY); if(v==='light'||v==='dark') root.setAttribute('data-theme',v);}catch(e){}
+  try{var v=window.PanvideDisplay.getItem(KEY); if(v==='light'||v==='dark') root.setAttribute('data-theme',v);}catch(e){}
   var cur=function(){var t=root.getAttribute('data-theme'); if(t) return t; return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';};
   var b=document.createElement('button'); b.type='button'; b.className='rosa-theme';
   var label=function(){b.textContent=cur()==='dark'?'light mode':'dark mode'; b.title='switch to '+b.textContent;};
-  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem(KEY,n);}catch(e){} label();});
+  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{window.PanvideDisplay.setItem(KEY,n);}catch(e){} label();});
   label(); document.body.appendChild(b);
 })();
 </script>
@@ -728,7 +728,7 @@ drawAll();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTi
   const wm = document.querySelector('.watermark'); if (!wm) return;
   const KEY = 'rosa-wm-level';
   let lvl = 8;
-  try { const v = localStorage.getItem(KEY); if (v !== null && !isNaN(+v)) lvl = +v; } catch (e) {}
+  try { const v = window.PanvideDisplay.getItem(KEY); if (v !== null && !isNaN(+v)) lvl = +v; } catch (e) {}
   const dark = () => { const t = document.documentElement.getAttribute('data-theme');
     return t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); };
   const tile = op => {
@@ -750,7 +750,7 @@ drawAll();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTi
   document.body.appendChild(box);
   const btn = box.querySelector('.wmbtn'), panel = box.querySelector('.wmpanel'), rng = box.querySelector('input'), out = box.querySelector('output');
   rng.value = lvl;
-  const set = v => { lvl = +v; rng.value = lvl; apply(); try { localStorage.setItem(KEY, String(lvl)); } catch (e) {} };
+  const set = v => { lvl = +v; rng.value = lvl; apply(); try { window.PanvideDisplay.setItem(KEY, String(lvl)); } catch (e) {} };
   btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
   rng.addEventListener('input', () => set(rng.value));
   box.querySelectorAll('.wmquick button').forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
@@ -973,4 +973,24 @@ drawAll();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTi
 </body></html>
 </body></html>
 <script src="rrna_tag.js"></script>
-</body></html>
+<!-- pv:footer --><footer id="pv-demo-footer">
+  <div class="pv-demo-links">
+    <a href="/#home" class="pv-demo-brand">Pan<span>vide</span></a>
+    <a href="mailto:BD@panvide.com">BD@panvide.com</a>
+  </div>
+  <div class="pv-demo-links">
+    <a href="/#home">Home</a>
+    <a href="/#technology">Technology</a>
+    <a href="/#demo">Single Cell Demo</a>
+    <a href="/#liquid-biopsy">Liquid Biopsy Demo</a>
+    <a href="/#leadership">About</a>
+    <a href="/#contact">Contact</a>
+  </div>
+  <div class="pv-demo-links">
+    <a href="/terms-of-use">Terms of Use</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <button type="button" data-pv-settings aria-haspopup="dialog">Cookie Settings</button>
+  </div>
+  <p>For Research and Informational Purposes Only. The content, demonstrations, algorithms (p2single, P2G), and white papers provided on this website are not intended for clinical diagnosis, medical advice, or patient management, and have not been cleared or approved by the FDA or any other regulatory authority.</p>
+  <p>© 2026 Panvide Inc. All rights reserved.</p>
+</footer><!-- /pv:footer --></body></html>

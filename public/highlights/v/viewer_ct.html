@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html><head><!-- pv:head --><link rel="stylesheet" href="/panvide/privacy.css"><script src="/panvide/privacy.js"></script><!-- /pv:head --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>p2single gene viewer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
@@ -844,7 +844,7 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fi
   function theme() {
     var t = null, h = host();
     if (h) t = h.documentElement.getAttribute('data-theme');
-    if (!t) { try { t = localStorage.getItem(KEY); } catch (e) {} }
+    if (!t) { try { t = window.PanvideDisplay.getItem(KEY); } catch (e) {} }
     if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
   }
   function dark() { var t = root.getAttribute('data-theme'); return t === 'dark' || (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
@@ -853,7 +853,7 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fi
   document.body.appendChild(wm);
   function draw() {
     if (inHost()) { wm.style.display = 'none'; return; }
-    var l = 8; try { var v = localStorage.getItem(WK); if (v !== null && !isNaN(+v)) l = +v; } catch (e) {}
+    var l = 8; try { var v = window.PanvideDisplay.getItem(WK); if (v !== null && !isNaN(+v)) l = +v; } catch (e) {}
     var op = Math.min(0.85, l / 100 * 0.85), ink = dark() ? '255,255,255' : '40,40,40';
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='160'><text x='160' y='90' transform='rotate(-28 160 90)' text-anchor='middle' font-family='IBM Plex Mono, monospace' font-size='15' font-weight='700' letter-spacing='2' fill='rgb(" + ink + ")' fill-opacity='" + op.toFixed(3) + "'>ROSA BIO · CONFIDENTIAL</text></svg>";
     wm.style.display = l <= 0 ? 'none' : '';
@@ -866,4 +866,24 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fi
   all();
 })();
 </script>
-</body></html>
+<!-- pv:footer --><footer id="pv-demo-footer">
+  <div class="pv-demo-links">
+    <a href="/#home" class="pv-demo-brand">Pan<span>vide</span></a>
+    <a href="mailto:BD@panvide.com">BD@panvide.com</a>
+  </div>
+  <div class="pv-demo-links">
+    <a href="/#home">Home</a>
+    <a href="/#technology">Technology</a>
+    <a href="/#demo">Single Cell Demo</a>
+    <a href="/#liquid-biopsy">Liquid Biopsy Demo</a>
+    <a href="/#leadership">About</a>
+    <a href="/#contact">Contact</a>
+  </div>
+  <div class="pv-demo-links">
+    <a href="/terms-of-use">Terms of Use</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <button type="button" data-pv-settings aria-haspopup="dialog">Cookie Settings</button>
+  </div>
+  <p>For Research and Informational Purposes Only. The content, demonstrations, algorithms (p2single, P2G), and white papers provided on this website are not intended for clinical diagnosis, medical advice, or patient management, and have not been cleared or approved by the FDA or any other regulatory authority.</p>
+  <p>© 2026 Panvide Inc. All rights reserved.</p>
+</footer><!-- /pv:footer --></body></html>

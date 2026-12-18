@@ -1,0 +1,120 @@
+{
+  "intro": [
+    {
+      "text": "Welcome to the website of Panvide (\"Panvide,\" \"we,\" \"us,\" or \"our\"). By accessing or using our website located at www.panvide.com (the \"Site\"), including any interactive demonstrations (such as the Single Cell Demo and Liquid Biopsy Demo), white papers, data visualizations, software previews, or related content (collectively, the \"Content\"), you agree to be bound by these Terms of Use (\"Terms\"). If you do not agree to these Terms, please do not access or use the Site."
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Research Use Only — No Medical or Clinical Advice",
+      "short": "Research use only",
+      "blocks": [
+        {
+          "text": "THE CONTENT AND INFORMATION PROVIDED ON THIS SITE ARE FOR INFORMATIONAL AND RESEARCH PURPOSES ONLY."
+        },
+        {
+          "list": [
+            "Not a Medical Device or Diagnostic: Nothing on this Site—including results, models, algorithms (such as p2single or P2G), demonstrations, or white papers—is intended to constitute medical advice, clinical diagnosis, treatment recommendations, or patient management guidance.",
+            "No Regulatory Clearance Implied: Unless explicitly stated otherwise in writing, the technologies, assays, and computational methods described on this Site have not been cleared, approved, or evaluated by the U.S. Food and Drug Administration (FDA) or any other regulatory authority for clinical or diagnostic use.",
+            "No Provider-Patient Relationship: Accessing this Site does not create a physician-patient, clinical, or fiduciary relationship between you and Panvide. Always seek the advice of a qualified healthcare professional regarding any medical condition or clinical decision."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. Intellectual Property Rights",
+      "short": "Intellectual property",
+      "blocks": [
+        {
+          "text": "All Content on the Site—including text, graphics, charts, algorithms, software interfaces, white papers, trademarks, service marks, logos, and the compilation thereof—is the exclusive property of Panvide or its licensors and is protected by United States and international copyright, trademark, patent, and trade secret laws."
+        },
+        {
+          "text": "© 2026 Panvide Inc. All rights reserved. You may view, download, or print single copies of publicly available white papers or informational pages solely for your personal, non-commercial research or internal evaluation purposes, provided you retain all copyright and proprietary notices."
+        }
+      ]
+    },
+    {
+      "title": "3. Permitted Use and Restrictions",
+      "short": "Permitted use",
+      "blocks": [
+        {
+          "text": "You agree to use the Site only for lawful purposes. You shall not:"
+        },
+        {
+          "list": [
+            "Copy, reproduce, distribute, publicly display, modify, or create derivative works from any Content on the Site without Panvide’s prior written consent;",
+            "Reverse engineer, decompile, disassemble, or attempt to extract source code, underlying statistical models, or weights from any interactive demos or software tools hosted on the Site;",
+            "Use automated scripts, bots, scrapers, or data-mining tools to extract data or content from the Site;",
+            "Use the Site or its Content for clinical decision-making, commercial service delivery, or any unlawful purpose."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Third-Party Data and External Links",
+      "short": "External links",
+      "blocks": [
+        {
+          "text": "The Site may reference publicly available scientific datasets, academic publications, or third-party repositories (e.g., GEO, SRA, CELLxGENE, Allen Brain Cell Atlas) and may contain links to third-party websites. Panvide does not control, endorse, or assume responsibility for the accuracy, availability, or practices of any third-party sites or external data sources."
+        }
+      ]
+    },
+    {
+      "title": "5. Disclaimer of Warranties",
+      "short": "Warranties",
+      "blocks": [
+        {
+          "text": "THE SITE AND ALL CONTENT ARE PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY LAW, PANVIDE DISCLAIMS ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, ACCURACY, AND COMPLETENESS. PANVIDE DOES NOT WARRANT THAT THE SITE WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS."
+        }
+      ]
+    },
+    {
+      "title": "6. Limitation of Liability",
+      "short": "Liability",
+      "blocks": [
+        {
+          "text": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL PANVIDE, ITS FOUNDERS, OFFICERS, DIRECTORS, EMPLOYEES, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, DATA, USE, OR GOODWILL, ARISING OUT OF OR IN CONNECTION WITH YOUR ACCESS TO, USE OF, OR INABILITY TO USE THE SITE OR ITS CONTENT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+        }
+      ]
+    },
+    {
+      "title": "7. Indemnification",
+      "short": "Indemnification",
+      "blocks": [
+        {
+          "text": "You agree to defend, indemnify, and hold harmless Panvide and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses (including reasonable attorneys' fees) arising out of or in any way connected with your violation of these Terms or your misuse of the Site or Content."
+        }
+      ]
+    },
+    {
+      "title": "8. Governing Law and Jurisdiction",
+      "short": "Governing law",
+      "blocks": [
+        {
+          "text": "These Terms and any dispute arising out of or relating to them or the Site shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law principles. Any legal action or proceeding arising under these Terms shall be brought exclusively in the federal or state courts located in California, and you hereby consent to personal jurisdiction and venue therein."
+        }
+      ]
+    },
+    {
+      "title": "9. Changes to These Terms",
+      "short": "Changes",
+      "blocks": [
+        {
+          "text": "Panvide reserves the right to modify or update these Terms at any time at its sole discretion. Any changes will be effective immediately upon posting on the Site with an updated Effective Date. Your continued use of the Site after changes are posted constitutes your acceptance of the revised Terms."
+        }
+      ]
+    },
+    {
+      "title": "10. Contact Information",
+      "short": "Contact",
+      "blocks": [
+        {
+          "text": "If you have questions regarding these Terms, intellectual property inquiries, or corporate partnerships, please contact us at:"
+        },
+        {
+          "address": "Panvide Inc.\nWebsite: www.panvide.com\nEmail: BD@panvide.com\nPrivacy: privacy@panvide.com"
+        }
+      ]
+    }
+  ]
+}

@@ -1,104 +1,78 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
+import labels from "@/data/disclosures.json";
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const [policies, setPolicies] = useState(false);
+  const container = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  const disclosure = useRef<HTMLButtonElement>(null);
+  const [home, ...links] = siteContent.navbar.links;
+
+  function close() {
+    setMobile(false);
+    setPolicies(false);
+  }
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    function outside(event: Event) {
+      if (event.target instanceof Node && !container.current?.contains(event.target)) close();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("popstate", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("popstate", close);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleClick = (href: string) => {
-    setIsOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <nav
-      className={cn(
-        "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-navy-darkest/90 backdrop-blur-md"
-          : "bg-transparent"
-      )}
-    >
-      <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-        <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleClick("#home");
-            }}
-            className="text-2xl font-bold tracking-tight"
-          >
-            {siteContent.navbar.logo.part1}
-            <span className="text-electric-blue">{siteContent.navbar.logo.part2}</span>
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden items-center gap-5 md:flex lg:gap-8">
-            {siteContent.navbar.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleClick(link.href);
-                }}
-                className="whitespace-nowrap text-sm font-medium text-slate-lighter transition-colors hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
+    <nav ref={container} className="pv-nav" aria-label="Main" onKeyDown={(event) => {
+      if (event.key !== "Escape") return;
+      if (policies) {
+        setPolicies(false);
+        disclosure.current?.focus();
+      } else if (mobile) {
+        close();
+        menu.current?.focus();
+      }
+    }}>
+      <div className="pv-nav-row">
+        <Link className="pv-logo" href="/#home" onClick={close}>
+          {siteContent.navbar.logo.part1}<span>{siteContent.navbar.logo.part2}</span>
+        </Link>
+        <button className="pv-menu" aria-expanded={mobile} aria-controls="pv-links"
+          ref={menu} aria-label="Toggle menu" type="button"
+          onClick={() => { setPolicies(false); setMobile(!mobile); }}>
+          {mobile ? <X /> : <Menu />}
+        </button>
+        <div id="pv-links" data-open={mobile}>
+          <div className="pv-home">
+            <Link href={"/" + home.href} onClick={close}>{home.label}</Link>
+            <button type="button" ref={disclosure} aria-label="Home disclosures"
+              aria-controls="pv-policies" aria-expanded={policies}
+              onClick={() => setPolicies(!policies)}>
+              <ChevronDown size={16} />
+            </button>
+            <div id="pv-policies" hidden={!policies}>
+              <Link href="/terms-of-use" onClick={close}>{labels.terms}</Link>
+              <Link href="/privacy-policy" onClick={close}>{labels.privacy}</Link>
+              <button type="button" data-pv-settings="" aria-haspopup="dialog"
+                onClick={() => { close(); (mobile ? menu : disclosure).current?.focus(); }}>
+                {labels.settings}
+              </button>
+            </div>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="text-slate-lighter transition-colors hover:text-white md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      <div
-        className={cn(
-          "overflow-hidden transition-all duration-300 md:hidden",
-          isOpen ? "max-h-96" : "max-h-0"
-        )}
-      >
-        <div className="border-t border-navy-medium bg-navy-darkest/95 px-6 py-4 backdrop-blur-md">
-          {siteContent.navbar.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleClick(link.href);
-              }}
-              className="block py-3 text-sm font-medium text-slate-lighter transition-colors hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map(({href, label}) =>
+            <Link href={"/" + href} key={href} onClick={close}>{label}</Link>
+          )}
         </div>
       </div>
     </nav>

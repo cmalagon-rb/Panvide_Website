@@ -1,0 +1,202 @@
+{
+  "intro": [
+    {
+      "text": "Panvide Inc. (“Panvide,” “we,” “us,” or “our”) respects your privacy and is committed to protecting personal information collected through our website at www.panvide.com (the “Site”) and related business-to-business (“B2B”) communications. This Privacy Policy describes how we collect, use, disclose, and safeguard personal information in compliance with applicable United States federal and state privacy laws, including the California Consumer Privacy Act as amended by the California Privacy Rights Act (“CCPA/CPRA”) and comparable state consumer privacy statutes."
+    },
+    {
+      "heading": "Scope of this policy"
+    },
+    {
+      "text": "This Privacy Policy applies solely to personal information collected through www.panvide.com and routine commercial inquiries. It does not govern de-identified, pseudonymized, or controlled-access biological or nucleic acid sequencing datasets processed by customers or partners within Panvide’s isolated cloud software environments (such as AWS Marketplace or Amazon SageMaker deployments), which are governed by separate Master Services Agreements, Data Processing Addenda (“DPAs”), or Data Use Agreements (“DUAs”)."
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Categories of Personal Information We Collect",
+      "short": "What we collect",
+      "blocks": [
+        {
+          "text": "We collect only the personal information reasonably necessary to operate our Site, respond to commercial or scientific inquiries, and maintain network security."
+        },
+        {
+          "table": [
+            [
+              "Category",
+              "Examples of Data Collected",
+              "Source"
+            ],
+            [
+              "Business & Contact Identifiers",
+              "Name, business email address, phone number, job title, organization, and department, if provided",
+              "Provided directly by you in email or other business correspondence"
+            ],
+            [
+              "Commercial & Communications Records",
+              "Messages, partnership inquiries, requests for demonstrations or white papers, and records of our correspondence",
+              "Provided directly by you"
+            ],
+            [
+              "Internet & Network Activity",
+              "IP address, browser and device details, requested page, referring page, and time of access",
+              "When your browser requests pages and supporting resources from our hosting and content delivery providers"
+            ],
+            [
+              "Browser Preferences",
+              "Your cookie and storage choice and, if you allow it, your demo theme and watermark display settings",
+              "Your choices, stored locally in this browser"
+            ]
+          ]
+        },
+        {
+          "heading": "Sensitive Personal Information & Protected Health Information (PHI)"
+        },
+        {
+          "text": "Panvide does not intentionally collect Sensitive Personal Information (as defined under the CCPA/CPRA, such as Social Security numbers, financial account credentials, precise geolocation, or genetic/biometric identifiers) or Protected Health Information (governed by HIPAA) through www.panvide.com. Please do not submit patient records, identifiable clinical data, or raw human sequencing files by email or through this public Site."
+        }
+      ]
+    },
+    {
+      "title": "2. How We Use Personal Information",
+      "short": "How we use information",
+      "blocks": [
+        {
+          "text": "We use the personal information we collect for the following business purposes:"
+        },
+        {
+          "list": [
+            "Responding to Inquiries & Delivering Requested Information: Evaluating partnership proposals, scheduling software demonstrations, providing technical documentation, and communicating with prospective or current enterprise customers.",
+            "Operating & Maintaining the Site: Ensuring website availability, troubleshooting technical issues, and optimizing Site performance.",
+            "Security & Fraud Prevention: Detecting, preventing, and investigating security incidents, malicious traffic, unauthorized access, or illegal activity.",
+            "B2B Outreach & Updates: Sending company announcements, scientific publications, or product updates to business contacts, with an option to unsubscribe from marketing messages.",
+            "Legal & Corporate Compliance: Complying with applicable federal, state, and local laws, enforcing our Website Terms of Use, and protecting our legal rights."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. How We Disclose Personal Information",
+      "short": "Disclosures",
+      "blocks": [
+        {
+          "text": "Panvide does not sell your personal information for monetary or other valuable consideration, nor do we share personal information for cross-context behavioral advertising. We disclose personal information only in the following limited circumstances:"
+        },
+        {
+          "list": [
+            "Service Providers & Contractors: We use service providers for website hosting and security, email delivery, and business communications. Vercel hosts our Site. Some demos request fonts from Google Fonts and a software library from Cloudflare’s cdnjs. When your browser makes these requests, the providers receive technical information such as your IP address and the requested resource.",
+            "Professional Advisors: We may disclose information to our legal counsel, auditors, accountants, and insurers subject to professional confidentiality obligations.",
+            "Corporate Transactions: If Panvide is involved in a merger, acquisition, financing, reorganization, or sale of all or a portion of its assets, personal information may be transferred as part of that transaction, subject to standard confidentiality protections.",
+            "Legal & Regulatory Compliance: We may disclose personal information when required by law, subpoena, court order, or valid governmental request, or when necessary to protect the rights, property, or safety of Panvide, our users, or the public."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Cookies, Tracking Technologies, and Do Not Track / GPC",
+      "short": "Cookies and tracking",
+      "blocks": [
+        {
+          "text": "Cookies and browser storage: We use browser storage to remember your privacy choice for up to 180 days. With your permission, our demos can also remember your display preferences on this browser. If you decline, you can still adjust the display while viewing a demo. You can change your choice at any time in Cookie Settings. Turning off these preferences removes the saved display settings. Clearing browser storage may cause this notice to appear again."
+        },
+        {
+          "text": "Analytics and privacy signals: We do not use Google Analytics or advertising cookies on this Site. We do not sell personal information or share it for cross-context behavioral advertising. These practices are the same whether or not your browser sends a Global Privacy Control or Do Not Track signal."
+        }
+      ]
+    },
+    {
+      "title": "5. Data Retention",
+      "short": "Retention",
+      "blocks": [
+        {
+          "text": "We retain personal information for the time reasonably necessary for the purposes described in this Privacy Policy, taking into account any applicable legal obligations."
+        },
+        {
+          "list": [
+            "Business Inquiries & Correspondence: We consider the duration of our business or scientific discussions, the need to respond to follow-up questions, and applicable recordkeeping obligations when deciding how long to keep these records.",
+            "Web Server & Security Logs: Retention depends on the type of record, our hosting and security providers’ retention settings, and the time needed to investigate security or operational incidents or meet legal obligations."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. Data Security",
+      "short": "Security",
+      "blocks": [
+        {
+          "text": "We maintain reasonable administrative, technical, and physical security safeguards designed to protect personal information against unauthorized access, loss, misuse, or alteration—including HTTPS/TLS encryption in transit, role-based access controls, and secure cloud infrastructure. No method of electronic transmission or storage is completely secure, and we cannot guarantee absolute security."
+        }
+      ]
+    },
+    {
+      "title": "7. Your U.S. State Privacy Rights",
+      "short": "Privacy rights",
+      "blocks": [
+        {
+          "text": "Depending on your state of residence (including California, Virginia, Colorado, Connecticut, Texas, and other states with comprehensive privacy laws), you may have the following rights regarding your personal information, subject to statutory exceptions:"
+        },
+        {
+          "list": [
+            "Right to Know / Access: Request confirmation of whether we process your personal information and obtain a copy of the specific pieces and categories of personal information we have collected about you.",
+            "Right to Delete: Request that we delete personal information we have collected from you, subject to certain legal exceptions (such as completing a transaction or complying with legal obligations).",
+            "Right to Correct: Request correction of inaccurate personal information we maintain about you.",
+            "Right to Opt Out of Sale, Targeted Advertising, or Profiling: Panvide does not sell personal information, share it for targeted/cross-context behavioral advertising, or engage in automated profiling producing legal or similarly significant effects.",
+            "Right to Non-Discrimination: We will not deny goods or services, charge different prices, or provide a different level of quality because you exercised your privacy rights."
+          ]
+        },
+        {
+          "heading": "How to Submit a Privacy Request"
+        },
+        {
+          "text": "To exercise any applicable privacy right, contact us at:"
+        },
+        {
+          "text": "Email: privacy@panvide.com (Subject line: “Privacy Rights Request”)"
+        },
+        {
+          "text": "Authorized Agents: You may designate an authorized agent to submit a request on your behalf by providing written, signed permission and verifying your identity directly with us."
+        },
+        {
+          "text": "We will acknowledge receipt of your request and respond within 45 days (with one 45-day extension where reasonably necessary and permitted by law)."
+        }
+      ]
+    },
+    {
+      "title": "8. Children’s Privacy (COPPA Compliance)",
+      "short": "Children’s privacy",
+      "blocks": [
+        {
+          "text": "www.panvide.com is intended strictly for adult scientific, clinical, and enterprise business audiences. We do not knowingly collect personal information from children under the age of 13 (or under 16 where applicable under state law). If we become aware that we have inadvertently collected personal information from a child, we will delete it promptly."
+        }
+      ]
+    },
+    {
+      "title": "9. Third-Party Websites",
+      "short": "Third-party sites",
+      "blocks": [
+        {
+          "text": "The Site may contain links to third-party websites, scientific journals, or public data repositories. Panvide does not control and is not responsible for the privacy practices or content of third-party websites."
+        }
+      ]
+    },
+    {
+      "title": "10. Changes to This Privacy Policy",
+      "short": "Changes",
+      "blocks": [
+        {
+          "text": "We may update this Privacy Policy from time to time to reflect changes in our business practices or legal obligations. When we make updates, we will revise the effective date at the top of this page."
+        }
+      ]
+    },
+    {
+      "title": "11. Contact Us",
+      "short": "Contact",
+      "blocks": [
+        {
+          "text": "If you have questions or concerns about this Privacy Policy or our data practices, please contact:"
+        },
+        {
+          "address": "Panvide Inc.\nAttn: Privacy Compliance\n50 Redwood Plaza, #840\nRedwood City, CA 94061\nEmail: privacy@panvide.com"
+        }
+      ]
+    }
+  ]
+}

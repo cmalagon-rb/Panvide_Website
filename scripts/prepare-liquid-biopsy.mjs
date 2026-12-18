@@ -83,6 +83,10 @@ const TARGET_STYLE = `<style id="card-target">article.card:target{outline:2px so
 
 const before = readFileSync(page, "utf8");
 let s = applyEdits(before);
+// The export retains drawXP even when the cross-study results are table-only.
+// Resolve the optional chart on each draw, including the resize callback.
+s = s.replace(/function drawAll\(\)\{\[[^\]]*\bdrawXP\b[^\]]*\]\.forEach\(f=>\{(?=try\{f\(\)\})/,
+  "$&if(f===drawXP&&!document.getElementById('ch-xp'))return;");
 s = s.replace(/<a\b[^>]*href="https:\/\/claude\.ai\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g, "$1");
 // Only the page title: the first <title> of the document. The charts carry their hover
 // tooltips as SVG <title> elements, which must keep their own text.

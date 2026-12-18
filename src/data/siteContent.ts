@@ -33,12 +33,7 @@ export const siteContent = {
       "Unbiased discovery.",
     ],
     primaryButton: "Benefits of Panvide Technology",
-    updateNotice: {
-      text: "The website is being updated with additional content.",
-      contactPrefix: "Please contact:",
-      email: "BD@panvide.com",
-      contactSuffix: "for more information.",
-    },
+    nameChange: "Rosa Bio Inc. has changed its name to Panvide Inc.",
   },
 
   // ===========================================================================
@@ -279,6 +274,6 @@ export const siteContent = {
     },
     contactText: "For corporate partnerships and business development:",
     email: "BD@panvide.com",
-    copyright: "Panvide. All rights reserved.",
+    copyright: "Panvide Inc. All rights reserved.",
   },
 };
