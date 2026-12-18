@@ -25,12 +25,17 @@ function boot({ values = new Map(), unavailable = false, embedded = false } = {}
     addEventListener(type, fn) { this[type === "close" ? "onClose" : type] = fn; }
   });
   const host = element();
-  const window = { addEventListener(type, fn) { listeners[type] = fn; } };
+  const scripts = [], cookiesCleared = [];
+  const location = { hostname: "www.panvide.com", reloads: 0, reload() { this.reloads++; } };
+  const window = { location, addEventListener(type, fn) { listeners[type] = fn; } };
   window.self = window;
   window.top = embedded ? {} : window;
   const document = {
     readyState: "complete", documentElement: element(),
-    body: { appendChild() {} }, createElement() { return host; },
+    head: { prepend(tag) { scripts.unshift(tag); } },
+    body: { appendChild() {} }, createElement(name) { return name === "script" ? {} : host; },
+    get cookie() { return "_ga=visitor; _ga_ABC123=session; unrelated=keep"; },
+    set cookie(value) { cookiesCleared.push(value); },
     addEventListener(type, fn) { this[type === "close" ? "onClose" : type] = fn; }
   };
   const storage = {
@@ -38,7 +43,7 @@ function boot({ values = new Map(), unavailable = false, embedded = false } = {}
     setItem(k, v) { if (unavailable) throw Error(); values.set(k, v); },
     removeItem(k) { if (unavailable) throw Error(); values.delete(k); }
   };
-  runInNewContext(script, { window, document, Element: Object, localStorage: storage,
+  runInNewContext(script, { window, document, location, Element: Object, localStorage: storage,
     setTimeout() {}, clearTimeout() {} });
   const get = s => host.querySelector(s);
   function choose(choice) {
@@ -52,7 +57,7 @@ function boot({ values = new Map(), unavailable = false, embedded = false } = {}
     target.selector = "[data-pv-settings]";
     document.click({ target });
   }
-  return { get, display: window.PanvideDisplay, choose, reopen, values, listeners, controls };
+  return { get, window, scripts, cookiesCleared, display: window.PanvideDisplay, choose, reopen, values, listeners, controls };
 }
 
 test("An undecided visitor can use demos without reading or saving a display preference", () => {
@@ -62,7 +67,7 @@ test("An undecided visitor can use demos without reading or saving a display pre
   first.display.setItem("rosa-theme", "light");
   assert.equal(first.values.get("rosa-theme"), "dark");
   first.reopen();
-  assert.equal(first.get("input").checked, false);
+  assert.equal(first.get("#pv-display").checked, false);
   assert.equal(first.get("dialog").open, true);
 });
 
@@ -87,8 +92,8 @@ test("Accept allows exactly the two known settings and withdrawal clears both", 
   const b = boot(a);
   assert.equal(b.display.getItem("rosa-theme"), "dark");
   b.reopen();
-  assert.equal(b.get("input").checked, true);
-  b.get("input").checked = false;
+  assert.equal(b.get("#pv-display").checked, true);
+  b.get("#pv-display").checked = false;
   b.choose("save");
   assert.equal(b.get("dialog").open, false);
   assert.equal(b.values.has("rosa-theme"), false);
@@ -96,12 +101,12 @@ test("Accept allows exactly the two known settings and withdrawal clears both", 
   a.display.setItem("rosa-theme", "light");
   assert.equal(b.values.has("rosa-theme"), false);
   a.listeners.storage({ key });
-  assert.equal(a.get("input").checked, false);
+  assert.equal(a.get("#pv-display").checked, false);
 });
 
 test("Save is opt-in and invalid, future or expired values fail closed", () => {
   const a = boot();
-  a.reopen(); a.get("input").checked = true; a.choose("save");
+  a.reopen(); a.get("#pv-display").checked = true; a.choose("save");
   a.display.setItem("rosa-theme", "dark");
   assert.equal(a.display.getItem("rosa-theme"), "dark");
   for (const raw of ["bad", "null", "{}", '{"display":"yes"}',
@@ -194,8 +199,80 @@ test("Another tab clearing the choice revokes access and reopens the banner", ()
   page.values.delete(key);
   page.listeners.storage({key});
   assert.equal(page.get("#pv-alert").hidden, false);
-  assert.equal(page.get("input").checked, false);
+  assert.equal(page.get("#pv-display").checked, false);
   assert.equal(page.values.has("rosa-theme"), false);
   page.display.setItem("rosa-wm-level", "35");
   assert.equal(page.values.size, 0);
+});
+
+test("Analytics needs its own opt-in, including after a legacy display-only acceptance", () => {
+  const a = boot();
+  assert.equal(a.scripts.length, 0);
+  assert.equal(a.window.dataLayer, undefined);
+  a.choose("deny");
+  assert.equal(a.scripts.length, 0);
+  a.reopen();
+  a.get("#pv-display").checked = true;
+  a.choose("save");
+  assert.equal(a.scripts.length, 0);
+  for (const value of [
+    { display: true, saved: Date.now() },
+    { display: true, analytics: "true", saved: Date.now() },
+    { display: true, analytics: true, saved: Date.now() - 180 * 86400000 }
+  ]) {
+    a.values.set(key, JSON.stringify(value));
+    const b = boot(a);
+    assert.equal(b.scripts.length, 0);
+    assert.equal(b.get("#pv-analytics").checked, false);
+    if (value.analytics === undefined) assert.equal(b.get("#pv-display").checked, true);
+  }
+  const blocked = boot({ unavailable: true });
+  blocked.choose("allow");
+  assert.equal(blocked.scripts.length, 0);
+});
+
+test("Analytics-only consent queues Google's initialization and loads the container once", () => {
+  const a = boot();
+  a.reopen();
+  a.get("#pv-analytics").checked = true;
+  a.choose("save");
+  a.listeners.pageshow();
+  a.listeners.storage({ key });
+  assert.deepEqual(a.scripts, [
+    { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-N7NB32KT" }
+  ]);
+  const [consent, init] = a.window.dataLayer;
+  assert.deepEqual([...consent].slice(0,2), ["consent","default"]);
+  assert.deepEqual({...consent[2]}, {
+    analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"
+  });
+  assert.equal(init[0], "js");
+  assert.ok(Number.isFinite(init[1].getTime()));
+  a.display.setItem("rosa-theme", "dark");
+  assert.equal(a.values.has("rosa-theme"), false);
+  assert.equal(boot(a).scripts.length, 1);
+  assert.equal(boot({values:a.values, embedded:true}).scripts.length, 0);
+});
+
+test("Withdrawal stops analytics in open tabs and clears only the default GA cookies", () => {
+  const a = boot();
+  const b = boot(a);
+  a.choose("allow");
+  b.listeners.storage({key});
+  for (const page of [a,b]) {
+    assert.equal(page.scripts.length, 1);
+    page.cookiesCleared.length = 0;
+  }
+  a.reopen();
+  a.get("#pv-analytics").checked = false;
+  a.choose("save");
+  b.listeners.storage({key});
+  for (const page of [a,b]) {
+    assert.equal(page.window.dataLayer.at(-1)[2].analytics_storage, "denied");
+    assert.equal(page.window.location.reloads, 1);
+    assert.equal(page.get("#pv-display").checked, true);
+    assert.deepEqual(page.cookiesCleared, ["_ga", "_ga_ABC123"].flatMap(name =>
+      ["", "; Domain=panvide.com"].map(domain => name + "=; Max-Age=0; Path=/" + domain)));
+  }
+  assert.equal(boot(a).scripts.length, 0);
 });

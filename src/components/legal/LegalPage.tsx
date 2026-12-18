@@ -55,7 +55,7 @@ export function LegalPage({ copy, policy = false }: { copy: Copy; policy?: boole
       <header>
         <span className="pv-kicker">Panvide Inc.</span>
         <h1>{policy ? labels.privacy : "Website Terms of Use"}</h1>
-        <p>Effective {labels.date}</p>
+        <p>Effective {policy ? labels.privacyDate : labels.date}</p>
       </header>
       <div className="pv-legal-grid">
         <nav className="pv-index" aria-label="On this page">

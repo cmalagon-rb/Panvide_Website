@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -34,11 +33,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script defer src="/panvide/privacy.js" />
+      </head>
       <body className={`${inter.variable} antialiased`}>
         <Navbar />
         {children}
         <Footer />
-        <Script src="/panvide/privacy.js" strategy="afterInteractive" />
       </body>
     </html>
   );

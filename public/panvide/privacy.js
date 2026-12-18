@@ -1,4 +1,4 @@
-// Shared by the Next layout and standalone HTML exports. No analytics tags.
+// Shared by the Next layout and standalone HTML exports.
 (() => {
   "use strict";
   if (window.PanvideDisplay) return;
@@ -18,9 +18,11 @@
       const data = JSON.parse(raw);
       const age = Date.now() - data.saved;
       if (typeof data.display === "boolean" && Number.isSafeInteger(data.saved)
+          && (data.analytics === undefined || typeof data.analytics === "boolean")
           && age >= 0 && age < lifetime) {
         expiresAt = data.saved + lifetime;
-        return data.display;
+        // Older choices only covered demo display settings.
+        return { display: data.display, analytics: data.analytics === true };
       }
     } catch { /* A malformed decision is invalid too. */ }
     try { localStorage.removeItem(key); } catch { /* Storage unavailable. */ }
@@ -38,11 +40,11 @@
   // Never wrap Storage.prototype or change other application storage.
   window.PanvideDisplay = Object.freeze({
     getItem(field) {
-      if (!fields.includes(field) || read() !== true) return null;
+      if (!fields.includes(field) || !read()?.display) return null;
       try { return localStorage.getItem(field); } catch { return null; }
     },
     setItem(field, value) {
-      if (fields.includes(field) && read() === true) {
+      if (fields.includes(field) && read()?.display) {
         try { localStorage.setItem(field, value); } catch { /* In-page controls still work. */ }
       }
     }
@@ -54,6 +56,42 @@
     return;
   }
 
+  let analyticsStarted = false;
+
+  function syncAnalytics(allowed) {
+    if (!allowed) {
+      if (analyticsStarted) window.gtag("consent", "update", { analytics_storage: "denied" });
+      // Clear GA4's default first-party cookies on this host and the parent domain.
+      try {
+        for (const cookie of document.cookie.split(";")) {
+          const name = cookie.split("=")[0].trim();
+          if (!/^_ga(?:_[A-Za-z0-9]+)?$/.test(name)) continue;
+          const expired = name + "=; Max-Age=0; Path=/";
+          document.cookie = expired;
+          if (location.hostname.endsWith(".panvide.com")) document.cookie = expired + "; Domain=panvide.com";
+        }
+      } catch { /* Cookies may be blocked. */ }
+      // Removing the script element alone leaves the container's listeners active.
+      if (analyticsStarted) window.location.reload();
+      return;
+    }
+    if (analyticsStarted) return;
+    analyticsStarted = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+    window.gtag("js", new Date());
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-N7NB32KT";
+    document.head.prepend(tag);
+  }
+
   function mount() {
     const host = document.createElement("div");
     host.id = "pv-preferences";
@@ -61,7 +99,7 @@
       <aside id="pv-alert" aria-labelledby="pv-heading" hidden>
         <div class="pv-message">
           <h2 id="pv-heading">We value your privacy</h2>
-          <p>We store your privacy choices in this browser. With your permission, we can also remember your display preferences between visits. <a href="/privacy-policy">Privacy Policy</a></p>
+          <p>We save your privacy choices. With your permission, we also remember display settings and use Google Analytics cookies to measure visits. <a href="/privacy-policy">Privacy Policy</a></p>
         </div>
         <div class="pv-actions">
           <button type="button" data-choice="allow">Accept All</button>
@@ -74,7 +112,7 @@
           <h2 id="pv-modal-title">Cookie Preferences</h2>
           <button type="button" data-close aria-label="Close preferences">×</button>
         </div>
-        <p id="pv-intro">Choose what Panvide remembers in this browser. Change your choice any time in Cookie Settings.</p>
+        <p id="pv-intro">Choose which optional features to allow. Change your choice any time in Cookie Settings.</p>
         <div class="pv-option">
           <strong>Strictly necessary</strong><span>Always active</span>
           <p>We use local storage to remember your privacy choice for up to 180 days.</p>
@@ -84,7 +122,11 @@
           <input id="pv-display" type="checkbox" aria-describedby="pv-details">
           <p id="pv-details">Save your preferred theme and display settings between visits.</p>
         </div>
-        <p class="pv-note">We do not use Google Analytics or advertising cookies.</p>
+        <div class="pv-option">
+          <label for="pv-analytics">Google Analytics</label>
+          <input id="pv-analytics" type="checkbox" aria-describedby="pv-analytics-details">
+          <p id="pv-analytics-details">Allow Google Analytics cookies to help us understand which pages and demos people use. Turning this off reloads the page.</p>
+        </div>
         <div class="pv-actions">
           <button type="button" data-choice="save">Save My Preferences</button>
           <button type="button" data-choice="allow">Accept All</button>
@@ -95,7 +137,8 @@
     document.body.appendChild(host);
     const alert = host.querySelector("#pv-alert");
     const dialog = host.querySelector("dialog");
-    const display = host.querySelector("input");
+    const display = host.querySelector("#pv-display");
+    const analytics = host.querySelector("#pv-analytics");
     const status = host.querySelector(".pv-status");
     let timer;
     let expiryTimer;
@@ -125,20 +168,27 @@
     }
     let origin;
 
+    function showChoice(choice) {
+      display.checked = choice?.display === true;
+      analytics.checked = choice?.analytics === true;
+    }
+
     function reconcile() {
       clearTimeout(expiryTimer);
       const choice = read();
       if (expiresAt) expiryTimer = setTimeout(checkExpiry, Math.max(0, Math.min(expiresAt - Date.now(), 2147483647)));
-      if (choice === false || blocked) clearDisplay();
+      if (choice?.display === false || blocked) clearDisplay();
       alert.hidden = choice !== null || blocked;
-      display.checked = choice === true;
+      showChoice(choice);
+      syncAnalytics(analytics.checked);
     }
 
-    function save(value) {
+    function save(displayAllowed, analyticsAllowed) {
       blocked = false;
       try {
-        localStorage.setItem(key, JSON.stringify({ display: value, saved: Date.now() }));
-        if (read() !== value) throw new Error();
+        localStorage.setItem(key, JSON.stringify({ display: displayAllowed, analytics: analyticsAllowed, saved: Date.now() }));
+        const saved = read();
+        if (saved?.display !== displayAllowed || saved.analytics !== analyticsAllowed) throw new Error();
       } catch {
         blocked = true;
         try { localStorage.removeItem(key); } catch { /* Storage unavailable. */ }
@@ -146,8 +196,8 @@
       reconcile();
       if (dialog.open) dialog.close();
       status.textContent = blocked
-        ? "Your browser could not save this choice. Optional storage is off for this page."
-        : value ? "Display preferences can now be saved." : "Optional storage is off.";
+        ? "Your browser could not save this choice. Optional features are off for this page."
+        : "Your privacy choices have been saved.";
       clearTimeout(timer);
       timer = setTimeout(() => { status.textContent = ""; }, 4200);
     }
@@ -157,7 +207,7 @@
       const button = event.target.closest("[data-pv-settings]");
       if (!button || dialog.open) return;
       origin = button.offsetParent ? button : document.activeElement;
-      display.checked = read() === true;
+      showChoice(read());
       dialog.showModal();
     });
     dialog.addEventListener("close", () => {
@@ -168,7 +218,8 @@
       if (!(target instanceof Element)) return;
       if (target.closest("[data-close]")) dialog.close();
       const choice = target.closest("[data-choice]")?.dataset.choice;
-      if (choice) save(choice === "save" ? display.checked : choice === "allow");
+      if (choice === "save") save(display.checked, analytics.checked);
+      else if (choice === "allow" || choice === "deny") save(choice === "allow", choice === "allow");
     });
     window.addEventListener("storage", event => {
       if (event.key === key || event.key === null) {

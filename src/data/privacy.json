@@ -16,7 +16,7 @@
       "short": "What we collect",
       "blocks": [
         {
-          "text": "We collect only the personal information reasonably necessary to operate our Site, respond to commercial or scientific inquiries, and maintain network security."
+          "text": "We collect only the personal information reasonably necessary to operate and improve our Site, respond to commercial or scientific inquiries, and maintain network security."
         },
         {
           "table": [
@@ -39,6 +39,11 @@
               "Internet & Network Activity",
               "IP address, browser and device details, requested page, referring page, and time of access",
               "When your browser requests pages and supporting resources from our hosting and content delivery providers"
+            ],
+            [
+              "Optional Website Analytics",
+              "Pages viewed, interactions with the Site, browser and device details, and cookie identifiers",
+              "Google Analytics when you allow analytics cookies"
             ],
             [
               "Browser Preferences",
@@ -66,6 +71,7 @@
           "list": [
             "Responding to Inquiries & Delivering Requested Information: Evaluating partnership proposals, scheduling software demonstrations, providing technical documentation, and communicating with prospective or current enterprise customers.",
             "Operating & Maintaining the Site: Ensuring website availability, troubleshooting technical issues, and optimizing Site performance.",
+            "With your permission, we use Google Analytics to measure visits and understand how people use our pages and demos.",
             "Security & Fraud Prevention: Detecting, preventing, and investigating security incidents, malicious traffic, unauthorized access, or illegal activity.",
             "B2B Outreach & Updates: Sending company announcements, scientific publications, or product updates to business contacts, with an option to unsubscribe from marketing messages.",
             "Legal & Corporate Compliance: Complying with applicable federal, state, and local laws, enforcing our Website Terms of Use, and protecting our legal rights."
@@ -83,6 +89,7 @@
         {
           "list": [
             "Service Providers & Contractors: We use service providers for website hosting and security, email delivery, and business communications. Vercel hosts our Site. Some demos request fonts from Google Fonts and a software library from Cloudflare’s cdnjs. When your browser makes these requests, the providers receive technical information such as your IP address and the requested resource.",
+            "If you allow analytics, we load Google Tag Manager and Google Analytics. Google receives information about your visit, including your IP address, browser details and the pages you visit.",
             "Professional Advisors: We may disclose information to our legal counsel, auditors, accountants, and insurers subject to professional confidentiality obligations.",
             "Corporate Transactions: If Panvide is involved in a merger, acquisition, financing, reorganization, or sale of all or a portion of its assets, personal information may be transferred as part of that transaction, subject to standard confidentiality protections.",
             "Legal & Regulatory Compliance: We may disclose personal information when required by law, subpoena, court order, or valid governmental request, or when necessary to protect the rights, property, or safety of Panvide, our users, or the public."
@@ -98,7 +105,10 @@
           "text": "Cookies and browser storage: We use browser storage to remember your privacy choice for up to 180 days. With your permission, our demos can also remember your display preferences on this browser. If you decline, you can still adjust the display while viewing a demo. You can change your choice at any time in Cookie Settings. Turning off these preferences removes the saved display settings. Clearing browser storage may cause this notice to appear again."
         },
         {
-          "text": "Analytics and privacy signals: We do not use Google Analytics or advertising cookies on this Site. We do not sell personal information or share it for cross-context behavioral advertising. These practices are the same whether or not your browser sends a Global Privacy Control or Do Not Track signal."
+          "text": "Google Analytics is off until you select Accept All or enable Google Analytics in Cookie Settings. It uses cookies to distinguish visitors and group visits into sessions. You can turn it off independently of display preferences. When you do, the Site clears its standard Google Analytics cookies and reloads the page."
+        },
+        {
+          "text": "We do not use advertising cookies, sell personal information or share it for cross-context behavioral advertising. The same opt-in choice for analytics applies whether or not your browser sends a Global Privacy Control or Do Not Track signal."
         }
       ]
     },
