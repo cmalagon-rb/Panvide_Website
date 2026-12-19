@@ -239,7 +239,7 @@ test("Analytics-only consent queues Google's initialization and loads the contai
   a.listeners.pageshow();
   a.listeners.storage({ key });
   assert.deepEqual(a.scripts, [
-    { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-N7NB32KT" }
+    { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-PHD23HHR" }
   ]);
   const [consent, init] = a.window.dataLayer;
   assert.deepEqual([...consent].slice(0,2), ["consent","default"]);

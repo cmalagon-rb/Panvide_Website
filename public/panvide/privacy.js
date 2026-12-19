@@ -88,7 +88,7 @@
     window.gtag("js", new Date());
     const tag = document.createElement("script");
     tag.async = true;
-    tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-N7NB32KT";
+    tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PHD23HHR";
     document.head.prepend(tag);
   }
 
